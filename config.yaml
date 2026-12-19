@@ -1,0 +1,27 @@
+# 自动剪辑工作流配置
+# 每个功能模块可通过 enabled 开关；命令行参数优先级高于此处配置。
+
+silence:
+  enabled: true
+  noise: "-30dB"        # 静音判定阈值，数值越小越严格（如 -35dB）
+  min_duration: 0.5     # 最短静音时长（秒），短于此不视为静音
+  padding: 0.2          # 切片前后保留的余量（秒），避免切掉字词
+  min_clip: 1.0         # 短于此长度的片段丢弃
+  merge: false          # 是否把有效片段重新合并成一条完整视频
+
+split:
+  enabled: true
+  mode: "duration"      # duration（按时长）| scene（按场景变化）
+  duration: 60          # mode=duration 时每段时长（秒）
+  threshold: 0.4        # mode=scene 时场景切换阈值，越小切得越碎
+  accurate: false       # true=精确切（重编码，慢）；false=关键帧切（极快）
+
+transcode:
+  enabled: true
+  preset: "web"         # mobile（720p 小体积）| web（1080p 通用）| archive（高质量备份）
+
+subtitle:
+  enabled: false        # 需要额外安装 faster-whisper，默认关闭
+  model: "base"         # tiny | base | small | medium | large-v3
+  language: "zh"        # null 表示自动检测语言
+  burn: false           # true=字幕烧录进画面；false=仅导出 .srt
