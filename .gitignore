@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 输出产物不入库（由 Actions 以 artifact 形式提供）
+output/*
+!output/.gitkeep
+
+# 输入视频默认不入库；若希望推送视频自动触发剪辑，可删掉下面两行
+input/*
+!input/.gitkeep
